@@ -153,6 +153,7 @@ export default async function ClassDetailPage({
             unitId={unitId}
             canEditFiscalYear={isStaff}
             canDelete={profile.role === "web_master"}
+            fullNationalId={isStaff}
             classLabel={classLabel}
             learnerCount={learners.length}
             backHref={backHref}

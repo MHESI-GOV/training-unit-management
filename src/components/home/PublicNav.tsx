@@ -26,7 +26,7 @@ export function PublicNav() {
           </div>
           <div className="public-logo-text">
             <div className="public-logo-org">กระทรวงการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรม</div>
-            <div className="public-logo-project">โครงการหนึ่งหมู่บ้าน หนึ่งเชฟอาหารไทย</div>
+            <div className="public-logo-project">MHESI THAI CHEF</div>
           </div>
         </div>
 

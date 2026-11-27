@@ -6,11 +6,13 @@ import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { Popup } from "@/components/ui/Popup";
 import { deleteClass } from "../actions";
 import { ClassForm, type ClassEdit } from "../class-form";
+import { ExportClass } from "./export-class";
 
 export function ClassHeaderClient({
   unitId,
   canEditFiscalYear,
   canDelete,
+  fullNationalId,
   classLabel,
   learnerCount,
   backHref,
@@ -21,6 +23,7 @@ export function ClassHeaderClient({
   unitId: string;
   canEditFiscalYear: boolean;
   canDelete: boolean;
+  fullNationalId: boolean;
   classLabel: string;
   learnerCount: number;
   backHref: string;
@@ -50,7 +53,8 @@ export function ClassHeaderClient({
 
   return (
     <>
-      <div style={{ display: "flex", gap: 8, alignSelf: "flex-start" }}>
+      <div style={{ display: "flex", gap: 8, alignSelf: "flex-start", flexWrap: "wrap" }}>
+        <ExportClass classId={edit.class_id} classLabel={classLabel} fullNationalId={fullNationalId} />
         <button className="btn secondary" onClick={() => setOpen(true)}>
           แก้ไขชั้นเรียน
         </button>

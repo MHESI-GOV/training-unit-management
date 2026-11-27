@@ -9,7 +9,7 @@ export function AuthCard({
 }) {
   return (
     <div className="card" style={{ width: "100%", maxWidth: 400 }}>
-      <p className="pill study">หนึ่งหมู่บ้าน หนึ่งเชฟอาหารไทย</p>
+      <p className="pill study">MHESI THAI CHEF</p>
       <h1 className="page-title" style={{ marginTop: 12 }}>
         {title}
       </h1>

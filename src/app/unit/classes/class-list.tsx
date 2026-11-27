@@ -29,6 +29,9 @@ export type ClassRow = {
   schedule_time: string | null;
   seat_count: number;
   learner_count: number;
+  course_pass_count: number;
+  dsd_l1_pass_count: number;
+  food_contact_pass_count: number;
   instructor_count: number;
   lead_instructor_name: string | null;
 };
@@ -118,6 +121,13 @@ export function ClassList({
                 {c.schedule_time ? ` · ${c.schedule_time}` : ""}
                 {c.lead_instructor_name ? ` · หัวหน้าผู้สอน: ${c.lead_instructor_name}` : ""}
               </div>
+              {c.learner_count > 0 && (
+                <div className="class-row-results" aria-label="จำนวนผู้ผ่านตามผลการเรียน">
+                  <ResultChip label="ผ่านเกณฑ์หลักสูตร" passed={c.course_pass_count} total={c.learner_count} />
+                  <ResultChip label="มาตรฐานฝีมือแรงงาน ระดับ 1" passed={c.dsd_l1_pass_count} total={c.learner_count} />
+                  <ResultChip label="ผู้สัมผัสอาหาร" passed={c.food_contact_pass_count} total={c.learner_count} />
+                </div>
+              )}
             </div>
             <div className="class-row-meta">
               {(() => {
@@ -157,6 +167,16 @@ export function ClassList({
         />
       </Popup>
     </div>
+  );
+}
+
+// One "ผลการเรียน" count on a class row: green once everyone (not withdrawn) has passed.
+function ResultChip({ label, passed, total }: { label: string; passed: number; total: number }) {
+  const tone = passed === 0 ? "none" : passed >= total ? "all" : "some";
+  return (
+    <span className={`result-chip ${tone}`} title={`${label}: ผ่าน ${passed} จาก ${total} คน (ไม่รวมผู้ถอนตัว)`}>
+      {label} <strong>{passed}/{total}</strong>
+    </span>
   );
 }
 

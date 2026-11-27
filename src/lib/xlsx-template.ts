@@ -63,26 +63,40 @@ export async function buildXlsxDataSheet(
   rows: (string | number | null)[][],
   opts: { textColumns?: number[]; sheetName?: string } = {},
 ): Promise<Buffer> {
+  return buildXlsxWorkbook([{ name: opts.sheetName ?? "ข้อมูล", headers, rows, textColumns: opts.textColumns }]);
+}
+
+export type XlsxSheet = {
+  name: string;
+  headers: string[];
+  rows: (string | number | null)[][];
+  textColumns?: number[]; // 0-indexed, forced to Text format
+};
+
+// Several data sheets in one workbook (e.g. a class export: class info / instructors / learners).
+export async function buildXlsxWorkbook(sheets: XlsxSheet[]): Promise<Buffer> {
   const wb = new ExcelJS.Workbook();
-  const ws = wb.addWorksheet(opts.sheetName ?? "ข้อมูล");
-  const textCols = new Set(opts.textColumns ?? []);
+  for (const sheet of sheets) {
+    const ws = wb.addWorksheet(sheet.name);
+    const textCols = new Set(sheet.textColumns ?? []);
 
-  ws.addRow(headers);
-  ws.getRow(1).font = { bold: true };
-  for (const r of rows) ws.addRow(r);
+    ws.addRow(sheet.headers);
+    ws.getRow(1).font = { bold: true };
+    for (const r of sheet.rows) ws.addRow(r);
 
-  headers.forEach((h, i) => {
-    const col = ws.getColumn(i + 1);
-    let w = h.length + 2;
-    for (const r of rows) {
-      const v = r[i];
-      if (v != null) w = Math.max(w, String(v).length + 2);
-    }
-    col.width = Math.min(Math.max(12, w), 60);
-    if (textCols.has(i)) col.numFmt = "@"; // Text format — the belt to the string-cell braces
-  });
+    sheet.headers.forEach((h, i) => {
+      const col = ws.getColumn(i + 1);
+      let w = h.length + 2;
+      for (const r of sheet.rows) {
+        const v = r[i];
+        if (v != null) w = Math.max(w, String(v).length + 2);
+      }
+      col.width = Math.min(Math.max(12, w), 60);
+      if (textCols.has(i)) col.numFmt = "@"; // Text format — the belt to the string-cell braces
+    });
 
-  ws.views = [{ state: "frozen", ySplit: 1 }];
+    ws.views = [{ state: "frozen", ySplit: 1 }];
+  }
   const buf = await wb.xlsx.writeBuffer();
   return Buffer.from(buf);
 }

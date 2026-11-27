@@ -1,6 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { getOpenedRounds, getUnitConfirmedRounds } from "@/lib/participation";
 import { ClassList, type ClassRow } from "@/app/unit/classes/class-list";
+import { CLASS_ROW_SELECT, toClassRow } from "@/app/unit/classes/class-rows";
 
 export default async function UnitSheetClasses({
   params,
@@ -15,30 +16,14 @@ export default async function UnitSheetClasses({
     supabase.from("instructors").select("instructor_id, name").eq("unit_id", unitId).order("name"),
     supabase
       .from("classes")
-      .select(
-        "class_id, batch_code, name, status, start_date, end_date, fiscal_year, schedule_time, seat_count, courses(name), lead:instructors!classes_lead_instructor_id_fkey(name), enrollments(status), class_instructors(count)",
-      )
+      .select(CLASS_ROW_SELECT)
       .eq("unit_id", unitId)
       .order("batch_code", { ascending: true }),
     getUnitConfirmedRounds(supabase, unitId),
     getOpenedRounds(supabase),
   ]);
 
-  const rows: ClassRow[] = (classes ?? []).map((c) => ({
-    class_id: c.class_id,
-    batch_code: c.batch_code,
-    name: c.name,
-    course_name: c.courses?.name ?? "—",
-    status: c.status,
-    start_date: c.start_date,
-    end_date: c.end_date,
-    fiscal_year: c.fiscal_year,
-    schedule_time: c.schedule_time,
-    seat_count: c.seat_count,
-    learner_count: ((c.enrollments as unknown as { status: string }[] | null) ?? []).filter((e) => e.status !== "withdrawn").length,
-    instructor_count: (c.class_instructors as unknown as { count: number }[] | null)?.[0]?.count ?? 0,
-    lead_instructor_name: (c.lead as unknown as { name: string } | null)?.name ?? null,
-  }));
+  const rows: ClassRow[] = (classes ?? []).map(toClassRow);
 
   return (
     <ClassList

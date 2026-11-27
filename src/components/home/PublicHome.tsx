@@ -21,7 +21,7 @@ export function PublicHome({
 
       <section id="about" className="hero">
         <div>
-          <h1 className="hero-title">หนึ่งหมู่บ้าน หนึ่งเชฟอาหารไทย</h1>
+          <h1 className="hero-title">MHESI THAI CHEF</h1>
           <p className="hero-subtitle">ระบบบริหารจัดการหน่วยฝึกอบรม</p>
           <p className="hero-desc">
             พัฒนาทักษะเชฟไทย สร้างอาชีพ สร้างรายได้ให้ชุมชน ขับเคลื่อนเศรษฐกิจฐานรากอย่างยั่งยืน

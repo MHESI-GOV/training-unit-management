@@ -106,9 +106,7 @@ export async function AppShell({
         <div>
           <div className="sidebar-kicker">โครงการภาครัฐ</div>
           <div className="sidebar-name">
-            หนึ่งหมู่บ้าน
-            <br />
-            หนึ่งเชฟอาหารไทย
+            MHESI THAI CHEF
           </div>
         </div>
         <nav className="nav-list" aria-label="นำทางหลัก">
@@ -123,7 +121,12 @@ export async function AppShell({
             </Link>
           ))}
         </nav>
-        <p className="sidebar-note desktop-only">ระบบบริหารจัดการหน่วยฝึกอบรม กระทรวงการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรม</p>
+        <p className="sidebar-note desktop-only">
+          ระบบบริหารจัดการหน่วยฝึกอบรม กระทรวงการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรม
+          {process.env.NEXT_PUBLIC_APP_VERSION ? (
+            <span className="sidebar-version"> v{process.env.NEXT_PUBLIC_APP_VERSION}</span>
+          ) : null}
+        </p>
       </aside>
 
       <div className="content-col">

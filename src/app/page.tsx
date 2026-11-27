@@ -48,7 +48,7 @@ export default async function Home({
   // A coordinator bound to a unit gets that unit's own dashboard (same as the unit's "แดชบอร์ด" tab).
   if (profile.role === "unit_coordinator" && profile.unit_scope) {
     return (
-      <AppShell profile={profile} active="home" eyebrow="แดชบอร์ดหน่วยฝึกอบรม" title="หนึ่งหมู่บ้าน หนึ่งเชฟอาหารไทย">
+      <AppShell profile={profile} active="home" eyebrow="แดชบอร์ดหน่วยฝึกอบรม" title="MHESI THAI CHEF">
         <p className="footnote" style={{ marginBottom: 16 }}>
           เข้าสู่ระบบในนาม <strong>{email}</strong>
         </p>
@@ -80,7 +80,7 @@ export default async function Home({
   const pyramid = (pyrRaw as Pyramid | null) ?? [];
 
   return (
-    <AppShell profile={profile} active="home" eyebrow="ภาพรวมโครงการ" title="หนึ่งหมู่บ้าน หนึ่งเชฟอาหารไทย">
+    <AppShell profile={profile} active="home" eyebrow="ภาพรวมโครงการ" title="MHESI THAI CHEF">
       <p className="footnote" style={{ marginBottom: 16 }}>
         เข้าสู่ระบบในนาม <strong>{email}</strong>
       </p>
