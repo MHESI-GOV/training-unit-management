@@ -86,6 +86,11 @@ export async function UnitDashboard({ supabase, unitId }: { supabase: Client; un
     if (!holders.has(r.standard_type)) holders.set(r.standard_type, new Set());
     holders.get(r.standard_type)!.add(r.learner_id);
   }
+  // Level 4 certificate = passed the course, or an imported professional_qualification pass
+  // (same rule as get_dashboard_overview).
+  const level4 = holders.get("professional_qualification") ?? new Set<string>();
+  for (const e of enrollments) if (e.status === "completed") level4.add(e.learner_id);
+  holders.set("professional_qualification", level4);
   const standardCards = STANDARD_CARDS.filter((s) => !OPTIONAL_STANDARDS.has(s.key) || (holders.get(s.key)?.size ?? 0) > 0);
 
   // 3. Classes by derived status
