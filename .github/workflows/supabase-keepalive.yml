@@ -1,13 +1,16 @@
 name: Supabase keep-alive
 
-# Free-tier Supabase projects pause after 7 days without database activity.
-# Every day, call one small public RPC on each project so DEV (and prod, as a buffer) stay awake.
+# Free-tier Supabase projects pause after 7 days without "sufficient activity".
+# A single anon RPC call per day (Nov 26 - Dec 7, always HTTP 200) did NOT count: DEV still got a
+# "going to be paused" email on 2026-12-08. So each run now does a real table read (courses, public
+# select policy), the RPC, and an Auth call, twice a day.
 # Secrets: SUPABASE_DEV_URL / SUPABASE_DEV_ANON_KEY, SUPABASE_PROD_URL / SUPABASE_PROD_ANON_KEY.
 # A project whose secrets are missing is skipped.
 
 on:
   schedule:
-    - cron: "17 2 * * *" # daily 02:17 UTC = 09:17 Asia/Bangkok; GitHub may skip a scheduled run, so daily leaves slack
+    - cron: "17 2 * * *"  # 09:17 Asia/Bangkok
+    - cron: "47 14 * * *" # 21:47 Asia/Bangkok; GitHub may skip a scheduled run, so two a day leaves slack
   workflow_dispatch:
 
 permissions: {}
@@ -29,9 +32,13 @@ jobs:
             echo "No secrets for ${{ matrix.target }}, skipping."
             exit 0
           fi
-          code=$(curl -s -o /dev/null -w "%{http_code}" --retry 3 --retry-delay 20 \
-            -X POST "$URL/rest/v1/rpc/get_dashboard_fiscal_years" \
-            -H "apikey: $KEY" -H "Authorization: Bearer $KEY" \
-            -H "Content-Type: application/json" -d '{}')
-          echo "HTTP $code"
-          [ "$code" = "200" ]
+          req() {
+            curl -s -o /dev/null -w "%{http_code}" --retry 3 --retry-delay 20 \
+              -H "apikey: $KEY" -H "Authorization: Bearer $KEY" "$@"
+          }
+          table=$(req "$URL/rest/v1/courses?select=course_id&limit=5")
+          rpc=$(req -X POST -H "Content-Type: application/json" -d '{}' \
+            "$URL/rest/v1/rpc/get_dashboard_fiscal_years")
+          auth=$(req "$URL/auth/v1/settings")
+          echo "table=$table rpc=$rpc auth=$auth"
+          [ "$table" = "200" ] && [ "$rpc" = "200" ]
