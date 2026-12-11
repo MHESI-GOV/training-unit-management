@@ -40,6 +40,7 @@ export function toClassRow(c: RawClass): ClassRow {
     seat_count: c.seat_count,
     learner_count: active.length,
     course_pass_count: active.filter((e) => e.status === "completed").length,
+    level4_count: passed("professional_qualification"),
     dsd_l1_pass_count: passed("dsd_l1"),
     food_contact_pass_count: passed("anamai_food_contact"),
     instructor_count: (c.class_instructors as { count: number }[] | null)?.[0]?.count ?? 0,

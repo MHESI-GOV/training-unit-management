@@ -12,6 +12,9 @@ export type Overview = {
   total_learners: number | null;
   learners_by_region: Record<string, number | null>;
   cert_anamai_contact: number | null;
+  // Learners who passed the course (enrollment completed). Separate from cert_professional_q,
+  // which counts only recorded professional_qualification passes (certificate actually received).
+  cert_course_completed: number | null;
   cert_professional_q: number | null;
   cert_dsd_l1: number | null;
   // Learner status, 3 states derived from the class timeline + withdrawal (see

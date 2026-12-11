@@ -1,4 +1,4 @@
-import { Building2, Users, ShieldCheck, Award, Medal } from "lucide-react";
+import { Building2, Users, ShieldCheck, Award, Medal, ClipboardCheck } from "lucide-react";
 import { InstitutionDonut } from "./InstitutionDonut";
 import { DonutChart } from "./DonutChart";
 import { MapSection } from "./MapSection";
@@ -116,8 +116,10 @@ export function OverviewCards({
           icon={<Users size={22} />} iconBg="#e5f0fc" iconColor="#2a78d6" onRegionClick={onRegion} activeRegion={filters.region} />
       </div>
 
-      {/* แถวที่ 2: 3 มาตรฐาน */}
+      {/* แถวที่ 2: ผ่านหลักสูตร + 3 มาตรฐาน */}
       <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
+        <CertCard label="ผ่านเกณฑ์หลักสูตร (สำเร็จหลักสูตร)" agency="หน่วยฝึกอบรม" value={ov.cert_course_completed}
+          icon={<ClipboardCheck size={22} />} iconBg="#e5f0fc" iconColor="#2a78d6" />
         <CertCard label="ผ่านการอบรมผู้สัมผัสอาหาร" agency="กรมอนามัย" value={ov.cert_anamai_contact}
           icon={<ShieldCheck size={22} />} iconBg="#e2f3e9" iconColor="#1baf7a" />
         <CertCard label="ประกาศนียบัตรสมรรถนะผู้ประกอบอาหารไทย ระดับ 4" agency="สถาบันคุณวุฒิวิชาชีพ (องค์การมหาชน)" value={ov.cert_professional_q}

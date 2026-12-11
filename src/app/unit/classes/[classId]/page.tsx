@@ -94,6 +94,7 @@ export default async function ClassDetailPage({
       course_pass: e.status === "completed",
       dsd_l1_passed: hasPassed("dsd_l1"),
       food_contact_passed: hasPassed("anamai_food_contact"),
+      level4_passed: hasPassed("professional_qualification"),
       standards: results.map((a) => ({
         result_id: a.result_id,
         label: ASSESSMENT_STANDARD_LABEL[a.standard_type] ?? a.standard_type,

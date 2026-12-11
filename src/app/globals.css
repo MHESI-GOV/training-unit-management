@@ -1408,6 +1408,10 @@ main.page {
 .filter-bar .field { max-width: 240px; }
 
 /* ── Map hover card (hotel-style, ref-matched) ──────────────────────────────── */
+/* Leaflet panes and controls use z-index 400-1000; keep them inside the map so popups and
+   dialogs (z-index 200) open above the map instead of behind it. */
+.leaflet-container { isolation: isolate; }
+
 .unit-card-popup .leaflet-popup-content-wrapper {
   border-radius: 18px;
   padding: 0;

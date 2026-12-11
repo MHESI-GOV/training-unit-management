@@ -35,6 +35,7 @@ export type ClassLearnerRow = {
   course_pass: boolean;
   dsd_l1_passed: boolean;
   food_contact_passed: boolean;
+  level4_passed: boolean;
   standards: { result_id: string; label: string; result: string; tested_at: string | null }[];
 };
 
@@ -59,14 +60,14 @@ export function ClassLearnersClient({
 
   // Tab-2 batch recording: view mode until "เริ่มบันทึกผล", then an editable draft submitted once.
   const [recording, setRecording] = useState(false);
-  const [draft, setDraft] = useState<Record<string, { course_pass: boolean; dsd_l1: boolean; food_contact: boolean }>>({});
+  const [draft, setDraft] = useState<Record<string, { course_pass: boolean; level4: boolean; dsd_l1: boolean; food_contact: boolean }>>({});
   const [submitting, startSubmit] = useTransition();
 
   function startRecording() {
     const d: typeof draft = {};
     for (const l of learners) {
       if (l.status === "withdrawn") continue;
-      d[l.enrollment_id] = { course_pass: l.course_pass, dsd_l1: l.dsd_l1_passed, food_contact: l.food_contact_passed };
+      d[l.enrollment_id] = { course_pass: l.course_pass, level4: l.level4_passed, dsd_l1: l.dsd_l1_passed, food_contact: l.food_contact_passed };
     }
     setDraft(d);
     setRecording(true);
@@ -177,7 +178,8 @@ export function ClassLearnersClient({
               <thead>
                 <tr>
                   <th>ชื่อ-สกุล</th>
-                  <th style={{ textAlign: "center" }}>ผ่านเกณฑ์หลักสูตร</th>
+                  <th style={{ textAlign: "center" }}>ผ่านเกณฑ์หลักสูตร 240 ชั่วโมง</th>
+                  <th style={{ textAlign: "center" }}>ได้รับประกาศนียบัตรสมรรถนะ<br />ผู้ประกอบอาหารไทย ระดับ 4 แล้ว</th>
                   <th style={{ textAlign: "center" }}>ผ่านมาตรฐานฝีมือแรงงาน ระดับ 1<br />สาขาผู้ประกอบอาหารไทย</th>
                   <th style={{ textAlign: "center" }}>ใบรับรองผู้สัมผัสอาหาร</th>
                   <th style={{ textAlign: "right" }}>การถอนตัว</th>
@@ -208,6 +210,9 @@ export function ClassLearnersClient({
                       </td>
                       <td style={{ textAlign: "center" }}>
                         {cell(d ? d.course_pass : l.course_pass, (v) => setDraft((s) => ({ ...s, [l.enrollment_id]: { ...s[l.enrollment_id], course_pass: v } })))}
+                      </td>
+                      <td style={{ textAlign: "center" }}>
+                        {cell(d ? d.level4 : l.level4_passed, (v) => setDraft((s) => ({ ...s, [l.enrollment_id]: { ...s[l.enrollment_id], level4: v } })))}
                       </td>
                       <td style={{ textAlign: "center" }}>
                         {cell(d ? d.dsd_l1 : l.dsd_l1_passed, (v) => setDraft((s) => ({ ...s, [l.enrollment_id]: { ...s[l.enrollment_id], dsd_l1: v } })))}

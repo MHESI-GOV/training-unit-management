@@ -30,6 +30,7 @@ export type ClassRow = {
   seat_count: number;
   learner_count: number;
   course_pass_count: number;
+  level4_count: number;
   dsd_l1_pass_count: number;
   food_contact_pass_count: number;
   instructor_count: number;
@@ -124,6 +125,7 @@ export function ClassList({
               {c.learner_count > 0 && (
                 <div className="class-row-results" aria-label="จำนวนผู้ผ่านตามผลการเรียน">
                   <ResultChip label="ผ่านเกณฑ์หลักสูตร" passed={c.course_pass_count} total={c.learner_count} />
+                  <ResultChip label="ได้รับประกาศนียบัตร ระดับ 4" passed={c.level4_count} total={c.learner_count} />
                   <ResultChip label="มาตรฐานฝีมือแรงงาน ระดับ 1" passed={c.dsd_l1_pass_count} total={c.learner_count} />
                   <ResultChip label="ผู้สัมผัสอาหาร" passed={c.food_contact_pass_count} total={c.learner_count} />
                 </div>

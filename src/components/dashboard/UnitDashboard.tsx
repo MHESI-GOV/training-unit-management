@@ -1,5 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { Users, BookOpenCheck, GraduationCap, Award, ShieldCheck, Medal, BadgeCheck } from "lucide-react";
+import { Users, BookOpenCheck, GraduationCap, Award, ShieldCheck, Medal, BadgeCheck, ClipboardCheck } from "lucide-react";
 import type { Database } from "@/lib/supabase/database.types";
 import { unitCode } from "@/lib/id-codes";
 import { computeClassStatus, CLASS_STATUS_DISPLAY, type ClassStatusCode } from "@/lib/class-status";
@@ -31,9 +31,13 @@ async function fetchAll<T>(query: (from: number, to: number) => PromiseLike<{ da
   }
 }
 
+// Pseudo-key for learners who passed the course (enrollment completed); not an assessment standard.
+const COURSE_COMPLETED = "__course_completed";
+
 // Standards shown on the dashboard, in a fixed order. The retired anamai_food_handler and "other"
 // only appear when a learner of this unit actually holds them.
 const STANDARD_CARDS: { key: string; title: string; agency: string; icon: React.ReactNode; bg: string; color: string }[] = [
+  { key: COURSE_COMPLETED, title: "ผ่านเกณฑ์หลักสูตร (สำเร็จหลักสูตร)", agency: "หน่วยฝึกอบรม", icon: <ClipboardCheck size={20} />, bg: "#e5f0fc", color: "#2a78d6" },
   { key: "anamai_food_contact", title: "ผ่านการอบรมผู้สัมผัสอาหาร", agency: "กรมอนามัย", icon: <ShieldCheck size={20} />, bg: "#e2f3e9", color: "#1baf7a" },
   { key: "professional_qualification", title: "ประกาศนียบัตรสมรรถนะผู้ประกอบอาหารไทย ระดับ 4", agency: "สถาบันคุณวุฒิวิชาชีพ (องค์การมหาชน)", icon: <Award size={20} />, bg: "#fbe6f0", color: "#d55181" },
   { key: "dsd_l1", title: "มาตรฐานฝีมือแรงงานแห่งชาติ ผู้ประกอบอาหารไทย ระดับ 1", agency: "กรมพัฒนาฝีมือแรงงาน", icon: <Medal size={20} />, bg: "#fdf0de", color: "#c98500" },
@@ -86,11 +90,9 @@ export async function UnitDashboard({ supabase, unitId }: { supabase: Client; un
     if (!holders.has(r.standard_type)) holders.set(r.standard_type, new Set());
     holders.get(r.standard_type)!.add(r.learner_id);
   }
-  // Level 4 certificate = passed the course, or an imported professional_qualification pass
-  // (same rule as get_dashboard_overview).
-  const level4 = holders.get("professional_qualification") ?? new Set<string>();
-  for (const e of enrollments) if (e.status === "completed") level4.add(e.learner_id);
-  holders.set("professional_qualification", level4);
+  // Passing the course is counted separately from the level 4 certificate, which counts only
+  // professional_qualification passes (same rule as get_dashboard_overview).
+  holders.set(COURSE_COMPLETED, new Set(enrollments.filter((e) => e.status === "completed").map((e) => e.learner_id)));
   const standardCards = STANDARD_CARDS.filter((s) => !OPTIONAL_STANDARDS.has(s.key) || (holders.get(s.key)?.size ?? 0) > 0);
 
   // 3. Classes by derived status
@@ -154,7 +156,7 @@ export async function UnitDashboard({ supabase, unitId }: { supabase: Client; un
 
       {/* แถว 2: มาตรฐานที่ผู้เรียนได้รับ */}
       <section className="card">
-        <div className="stat-label" style={{ fontWeight: 600 }}>มาตรฐานที่ผู้เรียนได้รับ (จำนวนผู้เรียนที่ผ่าน แยกตามมาตรฐาน)</div>
+        <div className="stat-label" style={{ fontWeight: 600 }}>มาตรฐานที่ผู้เรียนได้รับ (จำนวนผู้เรียนที่ผ่านหลักสูตรและแต่ละมาตรฐาน)</div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 12, marginTop: 14 }}>
           {standardCards.map((s) => {
             const n = holders.get(s.key)?.size ?? 0;

@@ -5,7 +5,6 @@ import { AppShell } from "@/components/layout/AppShell";
 import { PublicHome } from "@/components/home/PublicHome";
 import { UnitFilter } from "@/components/dashboard/unit-filter";
 import { ExportLearners } from "@/components/dashboard/export-learners";
-import { ExportClasses } from "@/components/dashboard/export-classes";
 import { OverviewSection } from "@/components/dashboard/OverviewSection";
 import { UnitDashboard } from "@/components/dashboard/UnitDashboard";
 import { type Overview, type Pyramid, resolveFiscalYear } from "@/lib/dashboard";
@@ -115,7 +114,6 @@ export default async function Home({
           {canFilterByUnit && (
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 20 }}>
               <ExportLearners unitId={unit_id ?? ""} fiscalYear={selectedYear} readYearFromUrl fullNationalId />
-              <ExportClasses unitId={unit_id ?? ""} />
             </div>
           )}
         </>

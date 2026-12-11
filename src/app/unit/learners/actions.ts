@@ -355,6 +355,7 @@ export type ClassResultRow = {
   course_pass: boolean;
   dsd_l1: boolean;
   food_contact: boolean;
+  level4: boolean; // ได้รับประกาศนียบัตรสมรรถนะผู้ประกอบอาหารไทย ระดับ 4 (separate from course_pass)
 };
 
 // Tab-2 "ส่งผลการเรียน": apply a whole class's recorded results in ONE batch (the unit admin opens
@@ -392,6 +393,7 @@ export async function submitClassResults(unitIdArg: string, classId: string, row
     }
     await applyStandard(supabase, r.learner_id, "dsd_l1", r.dsd_l1, profile.id);
     await applyStandard(supabase, r.learner_id, "anamai_food_contact", r.food_contact, profile.id);
+    await applyStandard(supabase, r.learner_id, "professional_qualification", r.level4, profile.id);
   }
 
   revalidatePath("/unit/learners");
